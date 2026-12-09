@@ -7,3 +7,8 @@ scripts/**
 src/**
 *.vsix
 media/icon.svg
+AGENTS.md
+CLAUDE.md
+.github/**
+.editorconfig
+.prettierrc.json
