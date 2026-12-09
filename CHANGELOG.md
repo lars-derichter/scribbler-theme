@@ -1,8 +1,24 @@
 # Changelog
 
-## 0.1.0
+All notable changes to this project are documented in this file.
 
-- First release: Scribbler Paper, Scribbler Soft and Scribbler Carbon.
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-10
+
+### Added
+
+- Three color themes: Scribbler Paper (the scribbler.md colours), Scribbler Soft
+  (aged paper, lower contrast) and Scribbler Carbon (dark).
 - The Markdown preview takes the scribbler.md typography under a Scribbler
-  theme.
+  theme: Special Elite headings and Courier Prime text, bundled.
 - Colours for the Scribbler extension's CriticMarkup marks.
+- An icon: a typewriter Aa on paper, the a in ribbon red.
+
+[Unreleased]:
+  https://github.com/lars-derichter/scribbler-theme/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/lars-derichter/scribbler-theme/releases/tag/v0.1.0
