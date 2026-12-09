@@ -9,6 +9,29 @@ everything else.
 The themes are made for markdown. Code still reads well, but it gets ink, red
 and a few greys, not a rainbow.
 
+## Install
+
+Either way works on Windows, macOS and Linux.
+
+### From the Marketplace
+
+Open the Extensions view in VS Code, search for **Scribbler Theme** and click
+**Install**. Or install it from its
+[Marketplace page](https://marketplace.visualstudio.com/items?itemName=lars-derichter.scribbler-theme).
+
+### From a VSIX file
+
+1. Download `scribbler-theme-<version>.vsix` from the
+   [latest GitHub release](https://github.com/lars-derichter/scribbler-theme/releases/latest).
+2. In VS Code, open the Extensions view, click its `…` menu and choose **Install
+   from VSIX…**, or run **Extensions: Install from VSIX…** from the Command
+   Palette, and pick the file.
+
+From a terminal: `code --install-extension scribbler-theme-<version>.vsix`.
+
+A VSIX install does not update itself: download the next release when there is
+one.
+
 ## The variants
 
 - **Scribbler Paper**: the site's colours. Bond paper and black ink.
