@@ -35,6 +35,18 @@
         "label": "Scribbler Paper",
         "uiTheme": "vs",
         "path": "./themes/scribbler-paper-color-theme.json"
+      },
+      {
+        "id": "scribbler-soft",
+        "label": "Scribbler Soft",
+        "uiTheme": "vs",
+        "path": "./themes/scribbler-soft-color-theme.json"
+      },
+      {
+        "id": "scribbler-carbon",
+        "label": "Scribbler Carbon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/scribbler-carbon-color-theme.json"
       }
     ]
   },
