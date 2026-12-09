@@ -32,6 +32,8 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "check:generated": "npm run build && git diff --exit-code -- themes preview && test -z \"$(git status --porcelain -- themes preview)\"",
+    "test": "node --test scripts/*.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "icon": "rsvg-convert -w 128 -h 128 media/icon.svg -o media/icon.png",
