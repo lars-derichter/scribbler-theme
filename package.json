@@ -48,6 +48,10 @@
         "uiTheme": "vs-dark",
         "path": "./themes/scribbler-carbon-color-theme.json"
       }
+    ],
+    "markdown.previewStyles": [
+      "./preview/palettes.css",
+      "./preview/scribbler.css"
     ]
   },
   "devDependencies": {
