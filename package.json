@@ -32,7 +32,8 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "package": "npm run build && vsce package"
+    "package": "npm run build && vsce package",
+    "icon": "rsvg-convert -w 128 -h 128 media/icon.svg -o media/icon.png"
   },
   "contributes": {
     "themes": [

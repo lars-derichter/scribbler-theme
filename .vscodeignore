@@ -6,3 +6,4 @@ sample/**
 scripts/**
 src/**
 *.vsix
+media/icon.svg

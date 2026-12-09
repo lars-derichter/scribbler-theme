@@ -96,8 +96,8 @@ The Markdown preview bundles two typefaces:
 - [Special Elite](https://fonts.google.com/specimen/Special+Elite) by Brian J.
   Bonislawsky (Astigmatic), licensed under the
   [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The VSIX
-  includes the licence as `preview/fonts/LICENSE-special-elite.txt`. The S in
-  the icon is drawn from it.
+  includes the licence as `preview/fonts/LICENSE-special-elite.txt`. The letters
+  in the icon are drawn from it.
 
 ## Building
 
