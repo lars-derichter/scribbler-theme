@@ -32,8 +32,10 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "package": "npm run build && vsce package",
-    "icon": "rsvg-convert -w 128 -h 128 media/icon.svg -o media/icon.png"
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "icon": "rsvg-convert -w 128 -h 128 media/icon.svg -o media/icon.png",
+    "package": "npm run build && vsce package"
   },
   "contributes": {
     "themes": [
@@ -64,6 +66,7 @@
   "devDependencies": {
     "@fontsource/courier-prime": "^5.3.1",
     "@fontsource/special-elite": "^5.3.1",
-    "@vscode/vsce": "^4.1.1"
+    "@vscode/vsce": "^4.1.1",
+    "prettier": "^3.10.2"
   }
 }
