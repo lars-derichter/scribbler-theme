@@ -1,0 +1,46 @@
+{
+  "name": "scribbler-theme",
+  "displayName": "Scribbler Theme",
+  "description": "Quiet color themes for writing prose, after the typescript look of scribbler.md: bond paper, black ink and a red ribbon.",
+  "version": "0.1.0",
+  "publisher": "lars-derichter",
+  "license": "MIT",
+  "author": "Lars De Richter",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lars-derichter/scribbler-theme"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "writing",
+    "prose",
+    "markdown",
+    "typewriter",
+    "paper"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "npm run build && vsce package"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "scribbler-paper",
+        "label": "Scribbler Paper",
+        "uiTheme": "vs",
+        "path": "./themes/scribbler-paper-color-theme.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/special-elite": "^5.3.1",
+    "@vscode/vsce": "^4.1.1"
+  }
+}
