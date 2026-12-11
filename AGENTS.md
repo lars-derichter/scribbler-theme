@@ -86,7 +86,8 @@ commit both files. `rsvg-convert` is MacPorts `librsvg`.
 
 - `.vscodeignore` is a denylist: a new file at the root ships unless it is
   listed. Check with `npx vsce ls` after adding files.
-- `@vscode/vsce` is a dev dependency; call it via `npx vsce`.
+- `@vscode/vsce` and `ovsx` are dev dependencies; call them via `npx vsce` and
+  `npx ovsx`.
 - `engines.vscode` is `^1.90.0`: nothing in the extension needs more. Theme
   colour keys newer than that are ignored by older versions, which is harmless.
 - Dependabot updates of `@fontsource/*` change the font files: run
@@ -98,8 +99,10 @@ commit both files. `rsvg-convert` is MacPorts `librsvg`.
 
 ## Cutting a release
 
-Distribution is a VSIX on a GitHub release. The Marketplace listing is published
-by hand by Lars; never run `vsce publish` yourself.
+Scribbler Theme is distributed on the Visual Studio Marketplace and on Open VSX
+as `lars-derichter.scribbler-theme`, and as a VSIX attached to each GitHub
+release. One workflow does all three when a version tag is pushed. Never run
+`vsce publish` or `ovsx publish` yourself.
 
 1. Move the `[Unreleased]` entries of `CHANGELOG.md` (Keep a Changelog) into a
    `## [X.Y.Z] - YYYY-MM-DD` section, keep an empty `[Unreleased]` above it,
@@ -107,7 +110,7 @@ by hand by Lars; never run `vsce publish` yourself.
    `package.json` (semver).
 2. Commit: `Release vX.Y.Z`. Push `main`.
 3. Tag `vX.Y.Z` (annotated: `git tag -a vX.Y.Z -m "Scribbler Theme X.Y.Z"`) and
-   push the tag. `.github/workflows/release.yml` runs two jobs:
+   push the tag. `.github/workflows/release.yml` runs four jobs:
    - **build**, with a read-only token the checkout does not keep: fails unless
      the tag is `v` + the package.json version, extracts the notes with
      `node scripts/changelog-section.mjs X.Y.Z` (fails on a missing or empty
@@ -116,18 +119,60 @@ by hand by Lars; never run `vsce publish` yourself.
    - **release**, the only job with `contents: write`, which checks out nothing
      and runs no project code: it creates the release with
      `gh release create --verify-tag` and the VSIX attached. A tag with a hyphen
-     (`v1.0.0-beta.1`) makes a prerelease.
+     (`v1.0.0-beta.1`) makes a prerelease;
+   - **publish-marketplace** and **publish-openvsx**, after the release job, in
+     the GitHub environment `publish`, with `contents: read` and
+     `id-token: write` only. Each installs the lockfile with
+     `npm ci --ignore-scripts`, downloads the artifact and publishes the VSIX:
+     `vsce publish --oidc --skip-duplicate --packagePath …` and
+     `ovsx publish … --trusted-publishing --skip-duplicate`. No secret is
+     stored: both registries trust `release.yml` in the environment `publish`
+     (see "Trusted publishing" below) and swap the job's OIDC token for a
+     short-lived credential. Both jobs skip a tag with a hyphen: the registries
+     accept only `major.minor.patch`.
 4. Verify without touching the user's own VS Code:
    `code --user-data-dir <tmp> --extensions-dir <tmp> --install-extension scribbler-theme-X.Y.Z.vsix`,
    then `--list-extensions --show-versions` with the same two options.
-5. Tell Lars the release is up, so he can publish it to the Marketplace.
+5. Check both listings once the jobs are green. The Marketplace verifies a new
+   version for a few minutes before it shows:
+   - <https://marketplace.visualstudio.com/items?itemName=lars-derichter.scribbler-theme>
+   - <https://open-vsx.org/extension/lars-derichter/scribbler-theme>
 
-A failed run creates no release. Fix the cause in a new commit and release the
-next patch version, or, if nobody can have fetched the tag yet, delete it
-(`git push --delete origin vX.Y.Z` and `git tag -d vX.Y.Z`), tag the fix and
-push again.
+A failed build or release job publishes nothing. Fix the cause in a new commit
+and release the next patch version, or, if nobody can have fetched the tag yet,
+delete it (`git push --delete origin vX.Y.Z` and `git tag -d vX.Y.Z`), tag the
+fix and push again.
+
+A failed publish job leaves the GitHub release standing. Fix the cause (usually
+a trusted publishing policy or the environment) and use **Re-run failed jobs**
+on the run: every attempt gets a fresh OIDC token, and `--skip-duplicate` makes
+a registry that already has the version a no-op. No new tag needed. The
+registries reject a version they already have, so a broken published version is
+fixed by releasing the next patch.
 
 v0.1.0 was released by hand before the workflow existed.
+
+### Trusted publishing
+
+Set up once, by hand, by Lars. If the repository, the workflow file name or the
+environment name changes, update all three places.
+
+- **GitHub environment:** Settings, Environments, `publish`. Deployment branches
+  and tags: selected, with one tag rule `v*`. No reviewers, no secrets.
+- **VS Code Marketplace:**
+  <https://marketplace.visualstudio.com/manage/publishers/lars-derichter>,
+  Trusted Publishing. One policy: owner `lars-derichter`, repository
+  `scribbler-theme`, workflow `release.yml`, environment `publish`. Global Azure
+  DevOps PATs, the old way to publish with `vsce`, were retired on 2026-12-01.
+- **Open VSX:** open-vsx.org, avatar, Settings, Trusted Publishers. One
+  publisher in the namespace `lars-derichter` for this repository: GitHub
+  Actions, owner `lars-derichter`, repository `scribbler-theme`, workflow
+  `release.yml`, environment `publish`. It needs the namespace owner, a signed
+  Publisher Agreement and an extension with at least one version: v0.1.0 went up
+  by hand with an access token
+  (`npx ovsx publish scribbler-theme-0.1.0.vsix -p <token>`), and the token was
+  deleted afterwards. Deleting every version of the extension breaks trusted
+  publishing.
 
 ## Rules
 
