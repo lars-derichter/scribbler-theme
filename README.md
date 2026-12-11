@@ -11,13 +11,19 @@ and a few greys, not a rainbow.
 
 ## Install
 
-Either way works on Windows, macOS and Linux.
+Every way works on Windows, macOS and Linux.
 
 ### From the Marketplace
 
 Open the Extensions view in VS Code, search for **Scribbler Theme** and click
 **Install**. Or install it from its
 [Marketplace page](https://marketplace.visualstudio.com/items?itemName=lars-derichter.scribbler-theme).
+
+### From Open VSX
+
+VSCodium and other editors that use Open VSX find it under the same name: search
+for **Scribbler Theme** in the Extensions view, or see its
+[Open VSX page](https://open-vsx.org/extension/lars-derichter/scribbler-theme).
 
 ### From a VSIX file
 
