@@ -11,16 +11,16 @@ No runtime code: the extension is JSON themes, two CSS files and fonts.
 
 ## Commands
 
-| Task                   | Command                                                               |
-| ---------------------- | --------------------------------------------------------------------- |
-| Install                | `npm ci`                                                              |
-| Build                  | `npm run build` (themes, preview palette, fonts; runs contrast check) |
-| Generated files fresh? | `npm run check:generated` (build, then fail on any diff)              |
-| Tests                  | `npm test` (`node --test`, `scripts/*.test.mjs`)                      |
-| Format check / fix     | `npm run format:check` · `npm run format`                             |
-| Package                | `npm run package` (build, then `vsce package` → VSIX)                 |
-| Icon PNG               | `npm run icon` (`media/icon.svg` → `media/icon.png`, `rsvg-convert`)  |
-| Icon SVG               | `uv run --with fonttools --with brotli python -I scripts/icon_svg.py` |
+| Task                   | Command                                                                   |
+| ---------------------- | ------------------------------------------------------------------------- |
+| Install                | `npm ci`                                                                  |
+| Build                  | `npm run build` (themes, preview palette, fonts; runs contrast check)     |
+| Generated files fresh? | `npm run check:generated` (build, then fail on a diff in generated files) |
+| Tests                  | `npm test` (`node --test`, `scripts/*.test.mjs`)                          |
+| Format check / fix     | `npm run format:check` · `npm run format`                                 |
+| Package                | `npm run package` (build, then `vsce package` → VSIX)                     |
+| Icon PNG               | `npm run icon` (`media/icon.svg` → `media/icon.png`, `rsvg-convert`)      |
+| Icon SVG               | `uv run --with fonttools --with brotli python -I scripts/icon_svg.py`     |
 
 Run format check, tests and `check:generated` before every commit that touches
 `src/`, `scripts/` or `preview/`. CI runs the same.
