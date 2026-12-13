@@ -32,7 +32,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check:generated": "npm run build && git diff --exit-code -- themes preview/palettes.css preview/fonts && test -z \"$(git status --porcelain -- themes preview/palettes.css preview/fonts)\"",
+    "check:generated": "npm run build && git diff --exit-code -- themes preview/palettes.css preview/fonts && test -z \"$(git ls-files --others --exclude-standard -- themes preview/palettes.css preview/fonts)\"",
     "test": "node --test scripts/*.test.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
