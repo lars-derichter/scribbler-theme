@@ -41,6 +41,8 @@ Run format check, tests and `check:generated` before every commit that touches
   the release notes. Tested in `scripts/changelog-section.test.mjs`.
 - `scripts/icon_svg.py`: draws `media/icon.svg` from Special Elite's glyphs.
 - `sample/`: `prose.md` and `code.ts` for checking a theme by eye. Not packaged.
+- `docs/`: user docs. `typography.md` (fonts and settings) is linked from the
+  README and rendered on the site. Not packaged.
 
 ## Design rules
 

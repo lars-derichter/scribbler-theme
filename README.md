@@ -1,148 +1,110 @@
 # Scribbler Theme
 
-Quiet color themes for writing prose in VS Code, after the look of
-[scribbler.md](https://scribbler.md): a manuscript typed on bond paper with a
-two-colour ribbon. Black ink for the text, the red half of the ribbon for what
-you act on (the cursor, links, list marks, heading marks), and greys for
-everything else.
+The companion theme of [Scribbler](https://scribbler.md), the VS Code extension
+for writing a novel, a thesis or any long text in plain markdown. Three quiet
+color themes after the look of scribbler.md: a manuscript typed on bond paper
+with a two-colour ribbon. Black ink for the text, the red half of the ribbon for
+what you act on, and greys for everything else.
 
-The themes are made for markdown. Code still reads well, but it gets ink, red
-and a few greys, not a rainbow.
+The documentation lives at [theme.scribbler.md](https://theme.scribbler.md).
 
-## Install
+## Why Scribbler Theme
 
-Every way works on Windows, macOS and Linux.
+- **Made for prose.** Headings, emphasis, quotes, lists and links each get their
+  own care. Code still reads well, in ink, red and a few greys, not a rainbow.
+- **Red is for what you act on.** The cursor, links, list marks, heading marks
+  and the active tab. The rest of the window stays on paper.
+- **Readable by rule.** Every text colour meets WCAG AA against its background,
+  and body text meets AAA. The build refuses a theme that falls short.
+- **The preview matches.** The Markdown preview takes the typography of
+  scribbler.md, with the typewriter fonts included.
 
-### From the Marketplace
+## Made for Scribbler
 
-Open the Extensions view in VS Code, search for **Scribbler Theme** and click
-**Install**. Or install it from its
-[Marketplace page](https://marketplace.visualstudio.com/items?itemName=lars-derichter.scribbler-theme).
-
-### From Open VSX
-
-VSCodium and other editors that use Open VSX find it under the same name: search
-for **Scribbler Theme** in the Extensions view, or see its
-[Open VSX page](https://open-vsx.org/extension/lars-derichter/scribbler-theme).
-
-### From a VSIX file
-
-1. Download `scribbler-theme-<version>.vsix` from the
-   [latest GitHub release](https://github.com/lars-derichter/scribbler-theme/releases/latest).
-2. In VS Code, open the Extensions view, click its `…` menu and choose **Install
-   from VSIX…**, or run **Extensions: Install from VSIX…** from the Command
-   Palette, and pick the file.
-
-From a terminal: `code --install-extension scribbler-theme-<version>.vsix`.
-
-A VSIX install does not update itself: download the next release when there is
-one.
+Scribbler marks suggestions and comments in the text with
+[CriticMarkup](https://scribbler.md/docs/review/). The themes colour those
+marks: insertions in faded green, deletions in ribbon red, highlights in
+highlighter yellow and comments in grey. You do not need Scribbler to use the
+themes, and Scribbler works with any theme.
 
 ## The variants
 
-- **Scribbler Paper**: the site's colours. Bond paper and black ink.
+- **Scribbler Paper**: the colours of scribbler.md. Bond paper and black ink.
 - **Scribbler Soft**: aged paper, greyer ink and lower contrast, for long
   sessions.
 - **Scribbler Carbon**: dark. Warm charcoal, off-white ink, the ribbon lifted so
   it still reads.
 
-Every text colour meets WCAG AA against its background; body text meets AAA. The
-build checks this and refuses to write a theme that falls short.
+## Install
 
-Pick one with **Preferences: Color Theme** (`Ctrl+K Ctrl+T`, on macOS
-`Cmd+K Cmd+T`).
+Install Scribbler Theme from the
+[Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=lars-derichter.scribbler-theme):
+in VS Code, open the Extensions view, search for **Scribbler Theme** and click
+**Install**. From a terminal:
+`code --install-extension lars-derichter.scribbler-theme`.
+
+VSCodium and other editors that use
+[Open VSX](https://open-vsx.org/extension/lars-derichter/scribbler-theme) find
+it there, under the same name. Every
+[GitHub release](https://github.com/lars-derichter/scribbler-theme/releases/latest)
+also carries it as a VSIX file: in the Extensions view, open the `…` menu,
+choose **Install from VSIX…** and pick the file. A VSIX install does not update
+itself.
+
+Scribbler itself is a separate extension: see
+[scribbler.md](https://scribbler.md) for how to install it.
+
+## Quick start
+
+1. Install the theme.
+2. Run **Preferences: Color Theme** (Cmd+K Cmd+T, Ctrl+K Ctrl+T on Windows and
+   Linux) and pick Scribbler Paper, Soft or Carbon.
+3. Optional: install Courier Prime and set it as the font for markdown files.
+   [Fonts and settings](docs/typography.md) shows how.
 
 ## The Markdown preview
 
-Under a Scribbler theme the Markdown preview takes the site's typography as
-well: Special Elite for the headings, Courier Prime for the text, on paper with
-a faint grain. The fonts come with the extension, so this works on Windows,
-macOS and Linux without installing anything. Under any other theme the preview
-looks as it always does.
-
-### Adjusting the preview
-
-`markdown.preview.fontSize` and `markdown.preview.lineHeight` set the size of
-the text and the space between lines. For other fonts or a wider or narrower
-measure, write a small stylesheet, for example `scribbler-preview.css`:
-
-```css
-body {
-  --scribbler-text: 'iA Writer Quattro S', 'Courier Prime', monospace;
-  --scribbler-measure: 76ch;
-}
-```
-
-and point `markdown.styles` at it:
-
-```jsonc
-"markdown.styles": ["/Users/me/scribbler-preview.css"]
-```
-
-In your user settings the path must be absolute. In a project's
-`.vscode/settings.json` it can be relative to the project folder. The variables:
-
-| Variable              | Sets                     | Default                   |
-| --------------------- | ------------------------ | ------------------------- |
-| `--scribbler-text`    | body text, `h3` to `h6`  | Courier Prime             |
-| `--scribbler-display` | `h1` and `h2`            | Special Elite             |
-| `--scribbler-code`    | inline code, code blocks | the same as the body text |
-| `--scribbler-measure` | the width of the text    | `68ch`                    |
-
-A font named there must be installed on your system. The variables do nothing
-under other themes.
+Under a Scribbler theme the Markdown preview sets the headings in Special Elite
+and the text in Courier Prime, on paper with a faint grain. The fonts come with
+the extension, so there is nothing to install. Under any other theme the preview
+looks as it always does. A small stylesheet changes its fonts and the width of
+the text. [Fonts and settings](docs/typography.md#the-markdown-preview)
 
 ## Typography in the editor
 
 A color theme cannot set the editor's font. For the full typewriter feel,
-install Courier Prime once and add the settings below. Both steps are optional:
-the colours stand on their own.
+install Courier Prime once and add a few settings for markdown files; code keeps
+your usual font. [Fonts and settings](docs/typography.md#the-editor)
 
-### Install Courier Prime
+## Known limitations
 
-Download it from [Google Fonts](https://fonts.google.com/specimen/Courier+Prime)
-(**Get font**, then **Download all**) and unzip it.
+- **A theme cannot set the editor font.** The typewriter fonts in the editor
+  take one install and a few settings.
+- **The preview styling needs a Scribbler theme.** Under any other theme the
+  preview looks as VS Code draws it, and the stylesheet variables do nothing.
+- **The rich Markdown editor ignores the preview stylesheet.** It takes its
+  fonts from the `markdown.preview.*` settings only.
+- **Fonts named in a preview stylesheet must be installed.** Only Courier Prime
+  and Special Elite come with the extension.
 
-- **Windows**: select the four `.ttf` files, right-click and choose **Install
-  for all users**.
-- **macOS**: double-click each `.ttf` file and choose **Install** in Font Book.
-  With Homebrew: `brew install --cask font-courier-prime`.
-- **Linux**: copy the `.ttf` files to `~/.local/share/fonts/` and run
-  `fc-cache -f`.
+## Documentation
 
-Restart VS Code afterwards.
+- [Fonts and settings](docs/typography.md)
+- [Changelog](CHANGELOG.md)
 
-### Settings
+## Development
 
-Open **Preferences: Open User Settings (JSON)** and add:
+Prerequisites: Node.js (current LTS or newer) and npm.
 
-```jsonc
-"[markdown]": {
-  "editor.fontFamily": "'Courier Prime', 'Courier New', 'Nimbus Mono PS', 'Liberation Mono', monospace",
-  "editor.fontSize": 16,
-  "editor.lineHeight": 1.6,
-  "editor.wordWrap": "wordWrapColumn",
-  "editor.wordWrapColumn": 72,
-  "editor.lineNumbers": "off",
-  "editor.minimap.enabled": false,
-  "editor.renderLineHighlight": "none",
-  "editor.guides.indentation": false
-},
-"markdown.preview.fontSize": 16
+```sh
+npm ci
+npm run build     # themes/*.json and preview/palettes.css from src/palettes.mjs
+npm run package   # the VSIX
 ```
 
-The settings apply to markdown files only, so code keeps your usual font. The
-font list falls back to Courier New on Windows and macOS, and to the URW or
-Liberation monospace fonts most Linux desktops have, if Courier Prime is
-missing. Drop the last five editor lines if you like line numbers and a minimap.
-
-## Scribbler
-
-The themes colour the CriticMarkup marks of the
-[Scribbler](https://marketplace.visualstudio.com/items?itemName=lars-derichter.scribbler)
-extension: insertions in faded green, deletions in ribbon red, highlights in
-highlighter yellow and comments in grey. You do not need Scribbler to use the
-themes.
+The palettes live in `src/palettes.mjs` and their mapping onto VS Code's colours
+in `src/theme.mjs`. Change those, not the generated files.
+[AGENTS.md](AGENTS.md) lists every command and the project layout.
 
 ## Licence and notices
 
@@ -159,14 +121,3 @@ The Markdown preview bundles two typefaces:
   [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The VSIX
   includes the licence as `preview/fonts/LICENSE-special-elite.txt`. The letters
   in the icon are drawn from it.
-
-## Building
-
-```sh
-npm ci
-npm run build     # themes/*.json and preview/palettes.css from src/palettes.mjs
-npm run package   # the VSIX
-```
-
-The palettes live in `src/palettes.mjs` and their mapping onto VS Code's colours
-in `src/theme.mjs`. Change those, not the generated files.

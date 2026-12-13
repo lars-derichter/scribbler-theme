@@ -15,8 +15,8 @@ and this project adheres to
   VSCodium and other editors that don't use the Visual Studio Marketplace.
 - The Markdown preview's fonts and measure can be changed with a stylesheet in
   `markdown.styles`: `--scribbler-text`, `--scribbler-display`,
-  `--scribbler-code` and `--scribbler-measure`. See "Adjusting the preview" in
-  the README.
+  `--scribbler-code` and `--scribbler-measure`. See
+  [Fonts and settings](https://theme.scribbler.md/docs/typography/).
 
 ### Changed
 
