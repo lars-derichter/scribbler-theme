@@ -20,6 +20,8 @@ and this project adheres to
 
 ### Changed
 
+- The extension's homepage is [theme.scribbler.md](https://theme.scribbler.md),
+  the theme's own site.
 - The Markdown preview follows `markdown.preview.lineHeight`. The default stays
   1.6.
 
