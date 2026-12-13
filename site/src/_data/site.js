@@ -6,7 +6,7 @@ const pkg = JSON.parse(
 );
 
 export default {
-  title: 'Scribbler Theme',
+  title: 'Scribbler theme',
   url: 'https://theme.scribbler.md',
   description:
     'The companion theme of Scribbler: three quiet VS Code color themes for writing prose, after the typescript look of scribbler.md.',

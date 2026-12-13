@@ -42,7 +42,7 @@ export default function (eleventyConfig) {
   const changelog = splitTitle(read('CHANGELOG.md'));
   eleventyConfig.addTemplate('changelog.md', changelog.body, {
     title: changelog.title,
-    description: 'What changed in each Scribbler Theme release.',
+    description: 'What changed in each Scribbler theme release.',
     pageNumber: DOCS.length + 2,
     layout: 'page.njk',
     permalink: '/changelog/',
