@@ -8,6 +8,8 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-13
+
 ### Added
 
 - Scribbler theme is on
@@ -37,5 +39,7 @@ and this project adheres to
 - An icon: a typewriter Aa on paper, the a in ribbon red.
 
 [Unreleased]:
-  https://github.com/lars-derichter/scribbler-theme/compare/v0.1.0...HEAD
+  https://github.com/lars-derichter/scribbler-theme/compare/v1.0.0...HEAD
+[1.0.0]:
+  https://github.com/lars-derichter/scribbler-theme/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/lars-derichter/scribbler-theme/releases/tag/v0.1.0

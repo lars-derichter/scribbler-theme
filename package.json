@@ -2,7 +2,7 @@
   "name": "scribbler-theme",
   "displayName": "Scribbler Theme",
   "description": "Quiet color themes for writing prose, after the typescript look of scribbler.md: bond paper, black ink and a red ribbon.",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "lars-derichter",
   "license": "MIT",
   "author": "Lars De Richter",
