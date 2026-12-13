@@ -5,6 +5,10 @@ under a Scribbler theme it takes the typography of scribbler.md, with the fonts
 included. The editor keeps the font you chose, until you change two settings.
 Everything on this page is optional: the colours stand on their own.
 
+> **Using the [Scribbler extension](https://scribbler.md)?** Its
+> [writing setup](https://scribbler.md/docs/writing-setup/) sets up the editor
+> for you, font included.
+
 ## The editor
 
 ### Install Courier Prime

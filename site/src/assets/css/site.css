@@ -383,9 +383,14 @@ a:focus-visible {
   margin: 32px 0;
 }
 .prose blockquote {
-  margin: 0 0 18px;
-  padding-left: 18px;
-  border-left: 3px solid var(--ribbon);
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  background: var(--tint);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.prose blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 /* Footer */
