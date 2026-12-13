@@ -20,3 +20,13 @@ updates:
       dev-dependencies:
         dependency-type: development
         update-types: [minor, patch]
+
+  # The theme.scribbler.md site (Eleventy) has its own package.json.
+  - package-ecosystem: npm
+    directory: /site
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      site:
+        update-types: [minor, patch]
