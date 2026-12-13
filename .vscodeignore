@@ -4,6 +4,7 @@
 node_modules/**
 sample/**
 docs/**
+site/**
 scripts/**
 src/**
 *.vsix

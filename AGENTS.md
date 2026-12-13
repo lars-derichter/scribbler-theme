@@ -50,6 +50,25 @@ Run format check, tests and `check:generated` before every commit that touches
 - `docs/`: user docs. `typography.md` (fonts and settings) is linked from the
   README and rendered on the site. Not packaged.
 
+## The site
+
+`site/` is theme.scribbler.md: Eleventy, after Scribbler's site
+(`../scribbler/site`), deployed to GitHub Pages by
+`.github/workflows/pages.yml`. Commands are in `site/README.md`; build and serve
+through its npm scripts, which run Eleventy from the repository root.
+
+- The home page is `site/src/index.njk`. Its lede is the README's opening and
+  its Why points are the README's: change them together.
+- The docs are the files in `docs/`, listed in `DOCS` in `site/lib/docs.js`. The
+  changelog page is `CHANGELOG.md`. Relative links in either are rewritten
+  (`site/lib/docs.js`, tested in `docs.test.js`).
+- The variant swatches come from `src/palettes.mjs`
+  (`site/src/_data/variants.js`); the screenshots from `media/screenshots/`.
+- `site/src/assets/css/site.css` is a trimmed copy of Scribbler's stylesheet.
+  Keep the shared rules in step with it.
+- The custom domain is set in the repository's Pages settings; with an Actions
+  deploy a CNAME file is not used.
+
 ## Design rules
 
 - **Paper is the site.** Its six colours (`paper`, `ink`, `ribbon`, `muted`,

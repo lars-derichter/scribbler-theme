@@ -6,3 +6,6 @@ package-lock.json
 themes/
 preview/fonts/
 preview/palettes.css
+
+# Built by Eleventy
+site/_site/

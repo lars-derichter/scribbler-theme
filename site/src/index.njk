@@ -1,0 +1,72 @@
+---
+layout: base.njk
+home: true
+pageNumber: 1
+---
+<header class="hero">
+<h1 class="title">Scribbler <span class="ribbon">Theme</span></h1>
+<p class="lede">The companion theme of <a href="{{ site.scribbler }}">Scribbler</a>, the VS Code extension for writing a novel, a thesis or any long text in plain markdown. Three quiet color themes after the look of scribbler.md: a manuscript typed on bond paper with a two-colour ribbon. Black ink for the text, the red half of the ribbon for what you act on, and greys for everything else.</p>
+<div class="actions">
+<a class="button" href="{{ site.marketplace }}">Install from the Marketplace</a>
+<div class="next-steps">
+<a href="/docs/typography/">Set up the typewriter fonts</a>
+<span>No Scribbler yet? Get it at <a href="{{ site.scribbler }}">scribbler.md</a>.</span>
+</div>
+</div>
+<p class="meta install-meta">Also on <a href="{{ site.openVsx }}">Open VSX</a> for VSCodium and other editors, and as a <a href="{{ site.releases }}">VSIX download</a>.<br>Version {{ site.version }}, MIT licence.</p>
+</header>
+
+<figure class="shot hero-shot">
+<img src="/media/screenshots/paper.webp" width="1280" height="800" alt="Scribbler Paper in VS Code: a markdown scene in Courier Prime with red heading marks, and the Markdown preview beside it in Special Elite and Courier Prime.">
+</figure>
+
+<section class="band why">
+<div>
+<h2>Why Scribbler Theme</h2>
+</div>
+<div class="points">
+<p><strong>Made for prose.</strong> Headings, emphasis, quotes, lists and links each get their own care. Code still reads well, in ink, red and a few greys, not a rainbow.</p>
+<p><strong>Red is for what you act on.</strong> The cursor, links, list marks, heading marks and the active tab. The rest of the window stays on paper.</p>
+<p><strong>Readable by rule.</strong> Every text colour meets WCAG AA against its background, and body text meets AAA. The build refuses a theme that falls short.</p>
+<p><strong>The preview matches.</strong> The Markdown preview takes the typography of scribbler.md, with the typewriter fonts included.</p>
+</div>
+</section>
+
+<section class="band">
+<h2>Three variants</h2>
+<p>Pick one with <strong>Preferences: Color Theme</strong> (Cmd+K Cmd+T, Ctrl+K Ctrl+T on Windows and Linux).</p>
+<div class="variants">
+{% for v in variants %}
+<figure class="variant">
+<a class="shot" href="/media/screenshots/{{ v.id }}.webp"><img src="/media/screenshots/{{ v.id }}.webp" width="1280" height="800" loading="lazy" alt="{{ v.name }} in VS Code, with the Markdown preview beside the editor."></a>
+<figcaption>
+<h3>{{ v.name }}</h3>
+<p>{{ v.about }}</p>
+<ul class="swatches" aria-label="{{ v.name }} colours">
+{% for s in v.swatches %}<li><span class="chip" style="background-color: {{ s.hex }}"></span>{{ s.role }} <code>{{ s.hex }}</code></li>
+{% endfor %}</ul>
+</figcaption>
+</figure>
+{% endfor %}
+</div>
+</section>
+
+<section class="band">
+<h2>The Markdown preview</h2>
+<p>Under a Scribbler theme the Markdown preview sets the headings in Special Elite and the text in Courier Prime, on paper with a faint grain. The fonts come with the extension, so there is nothing to install. Under any other theme the preview looks as it always does.</p>
+<p>The editor's font is yours to choose: a color theme cannot set it. <a href="/docs/typography/">Fonts and settings</a> shows how to get Courier Prime into the editor, and how to change the preview's fonts and the width of its text.</p>
+</section>
+
+<section class="band">
+<h2>Made for Scribbler</h2>
+<p>Scribbler marks suggestions and comments in the text with <a href="{{ site.scribbler }}/docs/review/">CriticMarkup</a>. The themes colour those marks: insertions in faded green, deletions in ribbon red, highlights in highlighter yellow and comments in grey.</p>
+<figure class="shot critic-shot">
+<img src="/media/screenshots/critic.webp" width="780" height="136" loading="lazy" alt="An insertion on a faded green ground, a deletion struck through on pale red, a highlight in yellow and a comment in grey italics.">
+</figure>
+<p class="meta">You do not need Scribbler to use the themes, and Scribbler works with any theme.</p>
+</section>
+
+<section class="band">
+<h2>Buy me a <del>coffee</del> <ins class="hand">tea</ins></h2>
+<p>Scribbler Theme is free and stays free. If it made your writing room a little quieter, you can {% include "coffee-cup.njk" %}<a href="{{ site.coffee }}">buy me a coffee</a>. Full disclosure: I never drink coffee. Whatever you send goes to tea, mostly ginger.</p>
+</section>

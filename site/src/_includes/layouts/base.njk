@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title and not home %}{{ title }} | {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="stylesheet" href="/assets/css/site.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ title or site.title }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/media/screenshots/paper.webp">
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position: absolute">
+<filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter>
+<filter id="ink-small"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.5"/></filter>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+{% if home %}
+<header class="topbar">{% include "nav.njk" %}</header>
+{% else %}
+<header class="masthead">
+<a class="brand" href="/">Scribbler <span class="ribbon">Theme</span></a>
+{% include "nav.njk" %}
+</header>
+{% endif %}
+<main id="main">
+{{ content | safe }}
+</main>
+<footer class="site-footer">
+<span>Scribbler Theme is free and open source under the MIT licence. <a href="{{ site.repo }}">Source on GitHub</a></span>
+<span class="coffee">{% include "coffee-cup.njk" %}<a href="{{ site.coffee }}">Buy me a coffee</a>. I never drink the stuff, so it goes to ginger tea.</span>
+{% if pageNumber %}<span class="folio" aria-hidden="true">- {{ pageNumber }} -</span>{% endif %}
+</footer>
+</div>
+</body>
+</html>
