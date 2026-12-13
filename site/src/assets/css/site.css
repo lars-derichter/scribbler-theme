@@ -474,13 +474,6 @@ a:focus-visible {
   height: 18px;
   border: 1px solid var(--rule);
 }
-.edit {
-  margin-top: 48px;
-  padding-top: 18px;
-  border-top: 1px dashed var(--ink);
-  color: var(--muted);
-  font-size: 15px;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .button {

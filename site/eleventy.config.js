@@ -32,7 +32,6 @@ export default function (eleventyConfig) {
     eleventyConfig.addTemplate(`docs/${name}.md`, body, {
       title,
       pageNumber: index + 2,
-      editPath: `docs/${name}.md`,
       layout: 'page.njk',
       permalink: `/docs/${name}/`,
       linkBase: 'docs',
