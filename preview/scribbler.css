@@ -38,13 +38,22 @@
 }
 
 /* The webview sets data-vscode-theme-id to the id in package.json. */
-body[data-vscode-theme-id^='scribbler-'] {
+
+/* Typography a user stylesheet can override: in markdown.styles, a plain
+   `body { --scribbler-measure: 76ch; }` wins, because :where() gives this
+   block the specificity of `body` and user styles load after these. The
+   names are an interface: renaming one breaks users' stylesheets. */
+body:where([data-vscode-theme-id^='scribbler-']) {
   --scribbler-display:
     'Scribbler Special Elite', 'Special Elite', 'Courier New', monospace;
   --scribbler-text:
     'Scribbler Courier Prime', 'Courier Prime', 'Courier New', monospace;
+  --scribbler-code: var(--scribbler-text);
+  --scribbler-measure: 68ch;
+}
 
-  max-width: 68ch;
+body[data-vscode-theme-id^='scribbler-'] {
+  max-width: var(--scribbler-measure);
   margin: 0 auto;
   background-color: var(--scribbler-paper);
   /* Paper grain, as on the site: fractal noise, greyed and faint. */
@@ -109,7 +118,7 @@ body[data-vscode-theme-id^='scribbler-'] {
     border-radius: 0;
     background: var(--scribbler-tint);
     color: var(--scribbler-ink);
-    font-family: var(--scribbler-text);
+    font-family: var(--scribbler-code);
     font-size: 0.94em;
   }
   & pre {
@@ -118,7 +127,7 @@ body[data-vscode-theme-id^='scribbler-'] {
     border-left: 3px solid var(--scribbler-ink);
     border-radius: 0;
     background: var(--scribbler-tint);
-    font-family: var(--scribbler-text);
+    font-family: var(--scribbler-code);
   }
   & pre code {
     padding: 0;

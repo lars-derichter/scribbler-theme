@@ -75,6 +75,16 @@ the theme's settings id, which is the `id` of the theme in `package.json`
 are referenced relative to the CSS file and declared under their own names
 (`Scribbler Courier Prime`), so they work without an installed font.
 
+`--scribbler-text`, `--scribbler-display`, `--scribbler-code` and
+`--scribbler-measure` are a public interface: users override them in a
+`markdown.styles` stylesheet with a plain `body { … }` rule (README, "Adjusting
+the preview"). Their defaults sit in a
+`body:where([data-vscode-theme-id^='scribbler-'])` block, which has the
+specificity of `body`; user styles load after `previewStyles`, so the user's
+rule wins. Keep that block at `body` specificity and do not rename the
+variables. The palette in `palettes.css` keeps the full selector on purpose, so
+a stylesheet cannot undercut the contrast minimums by accident.
+
 ## Icon
 
 `media/icon.svg` follows Scribbler's icon: a 236 px rounded paper square with a

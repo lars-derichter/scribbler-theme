@@ -60,6 +60,38 @@ a faint grain. The fonts come with the extension, so this works on Windows,
 macOS and Linux without installing anything. Under any other theme the preview
 looks as it always does.
 
+### Adjusting the preview
+
+`markdown.preview.fontSize` sets the size of the text. For other fonts or a
+wider or narrower measure, write a small stylesheet, for example
+`scribbler-preview.css`:
+
+```css
+body {
+  --scribbler-text: 'iA Writer Quattro S', 'Courier Prime', monospace;
+  --scribbler-measure: 76ch;
+}
+```
+
+and point `markdown.styles` at it:
+
+```jsonc
+"markdown.styles": ["/Users/me/scribbler-preview.css"]
+```
+
+In your user settings the path must be absolute. In a project's
+`.vscode/settings.json` it can be relative to the project folder. The variables:
+
+| Variable              | Sets                     | Default                   |
+| --------------------- | ------------------------ | ------------------------- |
+| `--scribbler-text`    | body text, `h3` to `h6`  | Courier Prime             |
+| `--scribbler-display` | `h1` and `h2`            | Special Elite             |
+| `--scribbler-code`    | inline code, code blocks | the same as the body text |
+| `--scribbler-measure` | the width of the text    | `68ch`                    |
+
+A font named there must be installed on your system. The variables do nothing
+under other themes.
+
 ## Typography in the editor
 
 A color theme cannot set the editor's font. For the full typewriter feel,
