@@ -8,6 +8,8 @@ what you act on, and greys for everything else.
 
 The documentation lives at [theme.scribbler.md](https://theme.scribbler.md).
 
+![Scribbler Paper: a markdown scene in Courier Prime with red heading marks, and the Markdown preview beside it in Special Elite and Courier Prime](media/screenshots/paper.webp)
+
 ## Why Scribbler Theme
 
 - **Made for prose.** Headings, emphasis, quotes, lists and links each get their
@@ -27,6 +29,8 @@ marks: insertions in faded green, deletions in ribbon red, highlights in
 highlighter yellow and comments in grey. You do not need Scribbler to use the
 themes, and Scribbler works with any theme.
 
+![An insertion on a faded green ground, a deletion struck through on pale red, a highlight in yellow and a comment in grey italics](media/screenshots/critic.webp)
+
 ## The variants
 
 - **Scribbler Paper**: the colours of scribbler.md. Bond paper and black ink.
@@ -34,6 +38,10 @@ themes, and Scribbler works with any theme.
   sessions.
 - **Scribbler Carbon**: dark. Warm charcoal, off-white ink, the ribbon lifted so
   it still reads.
+
+![Scribbler Soft: the same scene on aged paper with greyer ink](media/screenshots/soft.webp)
+
+![Scribbler Carbon: the same scene in off-white ink on warm charcoal, the red lifted](media/screenshots/carbon.webp)
 
 ## Install
 
