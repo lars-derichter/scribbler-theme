@@ -18,6 +18,11 @@ and this project adheres to
   `--scribbler-code` and `--scribbler-measure`. See "Adjusting the preview" in
   the README.
 
+### Changed
+
+- The Markdown preview follows `markdown.preview.lineHeight`. The default stays
+  1.6.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

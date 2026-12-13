@@ -62,9 +62,9 @@ looks as it always does.
 
 ### Adjusting the preview
 
-`markdown.preview.fontSize` sets the size of the text. For other fonts or a
-wider or narrower measure, write a small stylesheet, for example
-`scribbler-preview.css`:
+`markdown.preview.fontSize` and `markdown.preview.lineHeight` set the size of
+the text and the space between lines. For other fonts or a wider or narrower
+measure, write a small stylesheet, for example `scribbler-preview.css`:
 
 ```css
 body {
