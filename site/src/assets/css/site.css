@@ -156,9 +156,9 @@ a:focus-visible {
 /* Home */
 
 .hero {
-  /* "Scribbler Theme" is 8.03 times the title size wide in Special Elite.
+  /* "Scribbler theme" is 7.95 times the title size wide in Special Elite.
      11vw keeps it inside the wrap's 90vw; 100px keeps it inside the wrap's
-     content box up to 2560px wide screens. One line, Theme in red. */
+     content box up to 2560px wide screens. One line, theme in red. */
   --title-size: clamp(32px, 11vw, 100px);
   padding: clamp(40px, 7vw, 96px) 0 clamp(24px, 4vw, 48px);
 }
@@ -172,12 +172,12 @@ a:focus-visible {
   filter: url(#ink);
 }
 /* The lede ends where the title ends. On scribbler.md it ends with
-   "Scribbler", before ".md"; under the one-line "Scribbler Theme" that
+   "Scribbler", before ".md"; under the one-line "Scribbler theme" that
    leaves a lede of under 40 characters a line. Measured in the browser;
    measure again if the title's font or letter-spacing changes. */
 .lede {
   margin: 28px 0 0;
-  max-width: calc(8.03 * var(--title-size));
+  max-width: calc(7.95 * var(--title-size));
   font-size: clamp(18px, 2vw, 21px);
   line-height: 1.55;
 }
