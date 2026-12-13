@@ -1,10 +1,10 @@
 # Scribbler Theme
 
-The companion theme of [Scribbler](https://scribbler.md), the VS Code extension
+The companion theme for [Scribbler](https://scribbler.md), the VS Code extension
 for writing a novel, a thesis or any long text in plain markdown. Three quiet
-color themes after the look of scribbler.md: a manuscript typed on bond paper
-with a two-colour ribbon. Black ink for the text, the red half of the ribbon for
-what you act on, and greys for everything else.
+color themes: a manuscript typed on bond paper with a two-colour ribbon. Black
+ink for the text, the red half of the ribbon for what you act on, and greys for
+everything else.
 
 The documentation lives at [theme.scribbler.md](https://theme.scribbler.md).
 
