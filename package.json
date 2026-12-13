@@ -37,7 +37,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "icon": "rsvg-convert -w 128 -h 128 media/icon.svg -o media/icon.png",
-    "package": "npm run build && vsce package"
+    "package": "npm run build && vsce package",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "contributes": {
     "themes": [
@@ -70,6 +71,7 @@
     "@fontsource/special-elite": "^5.3.1",
     "@vscode/vsce": "^4.1.1",
     "ovsx": "^1.5.0",
+    "playwright-core": "^1.66.0",
     "prettier": "^3.10.2"
   }
 }

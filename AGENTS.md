@@ -19,6 +19,7 @@ No runtime code: the extension is JSON themes, two CSS files and fonts.
 | Tests                  | `npm test` (`node --test`, `scripts/*.test.mjs`)                          |
 | Format check / fix     | `npm run format:check` · `npm run format`                                 |
 | Package                | `npm run package` (build, then `vsce package` → VSIX)                     |
+| Screenshots            | `npm run screenshots` (VS Code via Playwright → `media/screenshots/`)     |
 | Icon PNG               | `npm run icon` (`media/icon.svg` → `media/icon.png`, `rsvg-convert`)      |
 | Icon SVG               | `uv run --with fonttools --with brotli python -I scripts/icon_svg.py`     |
 
@@ -40,6 +41,11 @@ Run format check, tests and `check:generated` before every commit that touches
 - `scripts/changelog-section.mjs`: prints one version's CHANGELOG section, for
   the release notes. Tested in `scripts/changelog-section.test.mjs`.
 - `scripts/icon_svg.py`: draws `media/icon.svg` from Special Elite's glyphs.
+- `scripts/screenshots.mjs`: drives the installed VS Code with Playwright in a
+  throwaway profile (this repo's VSIX, Scribbler from the Marketplace, the
+  sample in a one-scribble project) and writes `media/screenshots/*.webp`, used
+  by the README and the site. Needs Courier Prime installed and `cwebp`
+  (MacPorts `webp`). Run it after a change that shows, and commit the images.
 - `sample/`: `prose.md` and `code.ts` for checking a theme by eye. Not packaged.
 - `docs/`: user docs. `typography.md` (fonts and settings) is linked from the
   README and rendered on the site. Not packaged.

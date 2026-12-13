@@ -8,6 +8,7 @@ scripts/**
 src/**
 *.vsix
 media/icon.svg
+media/screenshots/**
 AGENTS.md
 CLAUDE.md
 .github/**
