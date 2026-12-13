@@ -10,7 +10,7 @@ and this project adheres to
 
 ### Added
 
-- Scribbler Theme is on
+- Scribbler theme is on
   [Open VSX](https://open-vsx.org/extension/lars-derichter/scribbler-theme), for
   VSCodium and other editors that don't use the Visual Studio Marketplace.
 - The Markdown preview's fonts and measure can be changed with a stylesheet in
